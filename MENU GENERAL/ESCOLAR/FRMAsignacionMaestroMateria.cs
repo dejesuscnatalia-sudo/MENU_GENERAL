@@ -20,11 +20,17 @@ namespace MENU_GENERAL.ESCOLAR
                 new Conexion("select Id_Materia, nombre from tbl_Materias order by nombre")
                     .LlenarCombo(cmbMaterias, "Id_Materia", "nombre"));
 
-            // Cargar combo de estados
-            cmbEstado.Items.Add("activo");
-            cmbEstado.Items.Add("inactivo");
+            // Cargar combo de tipos de movimiento
+            cmbTipoMovimiento.Items.Add("INSERT");
+            cmbTipoMovimiento.Items.Add("UPDATE");
+            cmbTipoMovimiento.Items.Add("CAMBIO_ESTADO");
+            cmbTipoMovimiento.Items.Add("REASIGNACION");
 
-            // Conexiones que no estaban en el Designer
+            // Cargar combo de estado
+            cmbActivo.Items.Add("Activo");
+            cmbActivo.Items.Add("Inactivo");
+
+            // Conexiones de eventos que no estaban en el Designer
             textBoxIdAsignacion.Leave += textBoxIdAsignacion_Leave;
             registrarbtn.Click += (s, ev) => Global.Proteger(() => buscar(true));
             registrarToolStripMenuItem.Click += (s, ev) => Global.Proteger(metregistrar);
@@ -66,39 +72,51 @@ namespace MENU_GENERAL.ESCOLAR
             if (Global.SeleccionVacia(cmbMaterias, "Materia")) return;
             if (Global.CampoVacio(textBoxGrupo, "Grupo")) return;
             if (Global.CampoVacio(textBoxSalon, "Salón")) return;
-            if (dtpFechaAsig.Value > DateTime.Now)
+            if (Global.SeleccionVacia(cmbTipoMovimiento, "Tipo de Movimiento")) return;
+            if (Global.CampoVacio(textBoxUsuario, "Usuario de Registro")) return;
+            if (Global.SeleccionVacia(cmbActivo, "Estado")) return;
+
+            // Validación de fechas
+            if (dtpFechaInicio.Value > DateTime.Now)
             {
-                MessageBox.Show("La fecha de asignación no puede ser una fecha futura.");
+                MessageBox.Show("La fecha de inicio no puede ser una fecha futura.");
                 return;
             }
-            if (Global.SeleccionVacia(cmbEstado, "Estado")) return;
 
             DateTime? fechaFin = null;
             if (dtpFechaFin.Checked)
             {
                 fechaFin = dtpFechaFin.Value;
-                if (fechaFin < dtpFechaAsig.Value)
+                if (fechaFin < dtpFechaInicio.Value)
                 {
-                    MessageBox.Show("La fecha de fin no puede ser anterior a la fecha de asignación.");
+                    MessageBox.Show("La fecha de fin no puede ser anterior a la fecha de inicio.");
                     return;
                 }
             }
 
+            // Obtener usuario actual si no está especificado
+            string usuario = string.IsNullOrEmpty(textBoxUsuario.Text.Trim()) 
+                ? Environment.UserName 
+                : textBoxUsuario.Text.Trim();
+
             clAsignacionMaestroMateria o = new clAsignacionMaestroMateria(
-                idAsig,
                 Convert.ToInt32(cmbMaestros.SelectedValue),
                 Convert.ToInt32(cmbMaterias.SelectedValue),
                 textBoxGrupo.Text.Trim(),
                 textBoxSalon.Text.Trim(),
-                dtpFechaAsig.Value,
+                dtpFechaInicio.Value,
                 fechaFin,
-                cmbEstado.SelectedItem.ToString()
+                cmbTipoMovimiento.SelectedItem.ToString(),
+                textBoxDescripcion.Text.Trim(),
+                usuario,
+                textBoxObservaciones.Text.Trim()
             );
 
             bool existe = false;
             if (idAsig > 0)
             {
                 existe = new Conexion(o.Buscar()).CONSULTAR().Tables["Tabla"].Rows.Count > 0;
+                o.Id_Asignacion = idAsig;
             }
 
             new Conexion(existe ? o.Modificar() : o.Guardar()).EJECUTAR();
@@ -125,7 +143,8 @@ namespace MENU_GENERAL.ESCOLAR
                 Global.SeleccionarCombo(cmbMaterias, t.Rows[0]["id_materia"]);
                 textBoxGrupo.Text = t.Rows[0]["grupo"].ToString();
                 textBoxSalon.Text = t.Rows[0]["salon"].ToString();
-                dtpFechaAsig.Value = Convert.ToDateTime(t.Rows[0]["fecha_asig"]);
+
+                dtpFechaInicio.Value = Convert.ToDateTime(t.Rows[0]["fecha_inicio"]);
 
                 if (t.Rows[0]["fecha_fin"] != DBNull.Value)
                 {
@@ -137,7 +156,20 @@ namespace MENU_GENERAL.ESCOLAR
                     dtpFechaFin.Checked = false;
                 }
 
-                cmbEstado.SelectedItem = t.Rows[0]["estado"].ToString();
+                cmbTipoMovimiento.SelectedItem = t.Rows[0]["tipo_movimiento"].ToString();
+                textBoxDescripcion.Text = t.Rows[0]["descripcion"].ToString();
+                textBoxUsuario.Text = t.Rows[0]["usuario_registro"].ToString();
+                textBoxObservaciones.Text = t.Rows[0]["observaciones"].ToString();
+
+                bool esActivo = Convert.ToBoolean(t.Rows[0]["activo"]);
+                cmbActivo.SelectedItem = esActivo ? "Activo" : "Inactivo";
+
+                // Mostrar información de auditoría (solo lectura)
+                if (t.Rows[0]["fecha_creacion"] != DBNull.Value)
+                    labelFechaCreacion.Text = "Creado: " + Convert.ToDateTime(t.Rows[0]["fecha_creacion"]).ToString("yyyy-MM-dd HH:mm");
+
+                if (t.Rows[0]["fecha_modificacion"] != DBNull.Value)
+                    labelFechaModificacion.Text = "Modificado: " + Convert.ToDateTime(t.Rows[0]["fecha_modificacion"]).ToString("yyyy-MM-dd HH:mm");
             }
             else if (avisar)
             {
@@ -160,11 +192,11 @@ namespace MENU_GENERAL.ESCOLAR
                 MessageBox.Show("El registro no existe");
                 return;
             }
-            if (MessageBox.Show("¿Desea eliminar este registro?", "Eliminar",
+            if (MessageBox.Show("¿Desea eliminar este registro?\n(Se marcará como inactivo)", "Eliminar",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
 
             new Conexion(o.Eliminar()).EJECUTAR();
-            MessageBox.Show("El registro se borró correctamente");
+            MessageBox.Show("El registro se marcó como inactivo correctamente");
             Limpiar();
             CargarListaAsignaciones();
         }
@@ -176,9 +208,15 @@ namespace MENU_GENERAL.ESCOLAR
             cmbMaterias.SelectedIndex = -1;
             textBoxGrupo.Clear();
             textBoxSalon.Clear();
-            dtpFechaAsig.Value = DateTime.Now;
+            dtpFechaInicio.Value = DateTime.Now;
             dtpFechaFin.Checked = false;
-            cmbEstado.SelectedIndex = -1;
+            cmbTipoMovimiento.SelectedIndex = -1;
+            textBoxDescripcion.Clear();
+            textBoxUsuario.Text = Environment.UserName;
+            textBoxObservaciones.Clear();
+            cmbActivo.SelectedIndex = -1;
+            labelFechaCreacion.Text = "Creado: --";
+            labelFechaModificacion.Text = "Modificado: --";
         }
 
         private void CargarListaAsignaciones()
@@ -196,6 +234,7 @@ namespace MENU_GENERAL.ESCOLAR
 
         private void FRMAsignacionMaestroMateria_Load(object sender, EventArgs e)
         {
+            textBoxUsuario.Text = Environment.UserName;
             CargarListaAsignaciones();
         }
     }

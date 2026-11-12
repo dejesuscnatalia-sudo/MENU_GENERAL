@@ -115,5 +115,11 @@ namespace MENU_GENERAL
             FRM_TURNO o = new FRM_TURNO();
             o.Show();
         }
+
+        private void aSIGNARMATERIASToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FRMAsignacionMaestroMateria O = new FRMAsignacionMaestroMateria();
+            O.Show();
+        }
     }
 }

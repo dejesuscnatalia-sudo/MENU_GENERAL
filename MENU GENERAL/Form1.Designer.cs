@@ -47,12 +47,13 @@
             this._carreraSToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.dEPARTAMENTOSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mATERIASToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.rESPALDOToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.rESPALDARToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.sALIRToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.uNIDADESACADEMICASToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sEMESTRESToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tURNOSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.rESPALDOToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.rESPALDARToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.sALIRToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.aSIGNARMATERIASToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -163,7 +164,8 @@
             this.mATERIASToolStripMenuItem,
             this.uNIDADESACADEMICASToolStripMenuItem,
             this.sEMESTRESToolStripMenuItem,
-            this.tURNOSToolStripMenuItem});
+            this.tURNOSToolStripMenuItem,
+            this.aSIGNARMATERIASToolStripMenuItem});
             this.eSCOLARToolStripMenuItem.Name = "eSCOLARToolStripMenuItem";
             this.eSCOLARToolStripMenuItem.Size = new System.Drawing.Size(85, 24);
             this.eSCOLARToolStripMenuItem.Text = "ESCOLAR";
@@ -203,28 +205,6 @@
             this.mATERIASToolStripMenuItem.Text = "MATERIAS";
             this.mATERIASToolStripMenuItem.Click += new System.EventHandler(this.mATERIASToolStripMenuItem_Click);
             // 
-            // rESPALDOToolStripMenuItem
-            // 
-            this.rESPALDOToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.rESPALDARToolStripMenuItem});
-            this.rESPALDOToolStripMenuItem.Name = "rESPALDOToolStripMenuItem";
-            this.rESPALDOToolStripMenuItem.Size = new System.Drawing.Size(94, 24);
-            this.rESPALDOToolStripMenuItem.Text = "RESPALDO";
-            this.rESPALDOToolStripMenuItem.Click += new System.EventHandler(this.rESPALDOToolStripMenuItem_Click);
-            // 
-            // rESPALDARToolStripMenuItem
-            // 
-            this.rESPALDARToolStripMenuItem.Name = "rESPALDARToolStripMenuItem";
-            this.rESPALDARToolStripMenuItem.Size = new System.Drawing.Size(171, 26);
-            this.rESPALDARToolStripMenuItem.Text = "RESPALDAR";
-            // 
-            // sALIRToolStripMenuItem1
-            // 
-            this.sALIRToolStripMenuItem1.Name = "sALIRToolStripMenuItem1";
-            this.sALIRToolStripMenuItem1.Size = new System.Drawing.Size(61, 24);
-            this.sALIRToolStripMenuItem1.Text = "SALIR";
-            this.sALIRToolStripMenuItem1.Click += new System.EventHandler(this.sALIRToolStripMenuItem1_Click);
-            // 
             // uNIDADESACADEMICASToolStripMenuItem
             // 
             this.uNIDADESACADEMICASToolStripMenuItem.Name = "uNIDADESACADEMICASToolStripMenuItem";
@@ -245,6 +225,35 @@
             this.tURNOSToolStripMenuItem.Size = new System.Drawing.Size(261, 26);
             this.tURNOSToolStripMenuItem.Text = "TURNOS";
             this.tURNOSToolStripMenuItem.Click += new System.EventHandler(this.tURNOSToolStripMenuItem_Click);
+            // 
+            // rESPALDOToolStripMenuItem
+            // 
+            this.rESPALDOToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.rESPALDARToolStripMenuItem});
+            this.rESPALDOToolStripMenuItem.Name = "rESPALDOToolStripMenuItem";
+            this.rESPALDOToolStripMenuItem.Size = new System.Drawing.Size(94, 24);
+            this.rESPALDOToolStripMenuItem.Text = "RESPALDO";
+            this.rESPALDOToolStripMenuItem.Click += new System.EventHandler(this.rESPALDOToolStripMenuItem_Click);
+            // 
+            // rESPALDARToolStripMenuItem
+            // 
+            this.rESPALDARToolStripMenuItem.Name = "rESPALDARToolStripMenuItem";
+            this.rESPALDARToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.rESPALDARToolStripMenuItem.Text = "RESPALDAR";
+            // 
+            // sALIRToolStripMenuItem1
+            // 
+            this.sALIRToolStripMenuItem1.Name = "sALIRToolStripMenuItem1";
+            this.sALIRToolStripMenuItem1.Size = new System.Drawing.Size(61, 24);
+            this.sALIRToolStripMenuItem1.Text = "SALIR";
+            this.sALIRToolStripMenuItem1.Click += new System.EventHandler(this.sALIRToolStripMenuItem1_Click);
+            // 
+            // aSIGNARMATERIASToolStripMenuItem
+            // 
+            this.aSIGNARMATERIASToolStripMenuItem.Name = "aSIGNARMATERIASToolStripMenuItem";
+            this.aSIGNARMATERIASToolStripMenuItem.Size = new System.Drawing.Size(261, 26);
+            this.aSIGNARMATERIASToolStripMenuItem.Text = "ASIGNAR MATERIAS";
+            this.aSIGNARMATERIASToolStripMenuItem.Click += new System.EventHandler(this.aSIGNARMATERIASToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -289,6 +298,7 @@
         private System.Windows.Forms.ToolStripMenuItem uNIDADESACADEMICASToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sEMESTRESToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem tURNOSToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem aSIGNARMATERIASToolStripMenuItem;
     }
 }
 

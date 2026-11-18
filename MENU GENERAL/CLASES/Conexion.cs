@@ -28,6 +28,20 @@ namespace MENU_GENERAL.CLASES
             return "Operación exitosa";
         }
 
+        public int EJECUTAR_ESCALAR_INT()
+        {
+            using (SqlConnection cn = new SqlConnection(Global.miconexion))
+            using (SqlCommand cmd = new SqlCommand(sentencia1, cn))
+            {
+                cn.Open();
+                object resultado = cmd.ExecuteScalar();
+                if (resultado == null || resultado == DBNull.Value)
+                    throw new InvalidOperationException("La operación no devolvió el ID generado.");
+
+                return Convert.ToInt32(resultado);
+            }
+        }
+
         // SELECT: devuelve un DataSet con la tabla llamada "Tabla"
         public DataSet CONSULTAR()
         {

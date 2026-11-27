@@ -119,6 +119,12 @@
     <Compile Include="ESCOLAR\FRM_UNIDADES_ACADEMICAS.Designer.cs">
       <DependentUpon>FRM_UNIDADES_ACADEMICAS.cs</DependentUpon>
     </Compile>
+    <Compile Include="ESCOLAR\SearchForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ESCOLAR\SearchForm.Designer.cs">
+      <DependentUpon>SearchForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -193,6 +199,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ESCOLAR\FRM_UNIDADES_ACADEMICAS.resx">
       <DependentUpon>FRM_UNIDADES_ACADEMICAS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ESCOLAR\SearchForm.resx">
+      <DependentUpon>SearchForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>

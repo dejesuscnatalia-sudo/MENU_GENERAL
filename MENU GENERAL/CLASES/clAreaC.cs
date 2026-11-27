@@ -10,7 +10,3 @@ namespace MENU_GENERAL.CLASES
     {
     }
 }
-//yo no c como voy a dar clases con el sueño q tengo
-// a las 3:00 entro al trabajo
-//un cafe bien cargado y vamos pa lante
-//y dormir media hr en la casa

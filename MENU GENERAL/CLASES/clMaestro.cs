@@ -9,7 +9,7 @@ namespace MENU_GENERAL.CLASES
         private string telefono;
         private string correo;
         private int carreras;
-
+        public clMaestro() { }
         public clMaestro(int numEmp, string _nombre, string telefono, string correo, int carreras)
         {
             this.num_Empleado = numEmp;
@@ -40,5 +40,10 @@ namespace MENU_GENERAL.CLASES
         {
             return "delete from TBL_Registro_Maestros where num_Empleado = " + num_Empleado;
         }
+        public string ConsultaGeneral()
+        {
+            return "Select * from vw_Maestros_materias_dep; ";
+        }
+
     }
 }

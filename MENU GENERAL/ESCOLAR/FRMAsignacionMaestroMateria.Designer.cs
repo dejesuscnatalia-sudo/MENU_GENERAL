@@ -46,7 +46,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.textBoxSalon = new System.Windows.Forms.TextBox();
             this.textBoxDescripcion = new System.Windows.Forms.TextBox();
             this.textBoxObservaciones = new System.Windows.Forms.TextBox();
-            this.cmbMaterias = new System.Windows.Forms.ComboBox();
             this.dtpFechaInicio = new System.Windows.Forms.DateTimePicker();
             this.dtpFechaFin = new System.Windows.Forms.DateTimePicker();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -66,7 +65,9 @@ namespace MENU_GENERAL.ESCOLAR
             this.labelListaAsignaciones = new System.Windows.Forms.Label();
             this.dgvAsignaciones = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtclavemaestro = new System.Windows.Forms.TextBox();
+            this.txtMateria = new System.Windows.Forms.TextBox();
+            this.txtmaestro = new System.Windows.Forms.TextBox();
             this.menuStrip1.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
@@ -201,15 +202,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.textBoxObservaciones.Size = new System.Drawing.Size(780, 50);
             this.textBoxObservaciones.TabIndex = 18;
             // 
-            // cmbMaterias
-            // 
-            this.cmbMaterias.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbMaterias.FormattingEnabled = true;
-            this.cmbMaterias.Location = new System.Drawing.Point(140, 130);
-            this.cmbMaterias.Name = "cmbMaterias";
-            this.cmbMaterias.Size = new System.Drawing.Size(780, 24);
-            this.cmbMaterias.TabIndex = 20;
-            // 
             // dtpFechaInicio
             // 
             this.dtpFechaInicio.Location = new System.Drawing.Point(140, 190);
@@ -301,7 +293,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.nuevoBtn.Size = new System.Drawing.Size(56, 24);
             this.nuevoBtn.Text = "Nuevo";
             this.nuevoBtn.ToolTipText = "Iniciar una nueva asignación";
-            this.nuevoBtn.Click += new System.EventHandler(this.nuevoBtn_Click);
             // 
             // savebtn
             // 
@@ -312,7 +303,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.savebtn.Size = new System.Drawing.Size(29, 24);
             this.savebtn.Text = "Guardar";
             this.savebtn.ToolTipText = "Guardar";
-            this.savebtn.Click += new System.EventHandler(this.toolStripButton1_Click);
             // 
             // registrarbtn
             // 
@@ -333,14 +323,13 @@ namespace MENU_GENERAL.ESCOLAR
             this.borrarbtn.Size = new System.Drawing.Size(29, 24);
             this.borrarbtn.Text = "Cancelar asignación";
             this.borrarbtn.ToolTipText = "Cancelar asignación (marcar como inactiva)";
-            this.borrarbtn.Click += new System.EventHandler(this.borrarbtn_Click);
             // 
             // statusStrip1
             // 
             this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel1});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 874);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 827);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(1000, 26);
             this.statusStrip1.TabIndex = 27;
@@ -404,33 +393,49 @@ namespace MENU_GENERAL.ESCOLAR
             this.dgvAsignaciones.RowHeadersVisible = false;
             this.dgvAsignaciones.RowHeadersWidth = 51;
             this.dgvAsignaciones.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAsignaciones.Size = new System.Drawing.Size(974, 480);
+            this.dgvAsignaciones.Size = new System.Drawing.Size(974, 448);
             this.dgvAsignaciones.TabIndex = 32;
-            this.dgvAsignaciones.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAsignaciones_CellClick);
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(583, 101);
+            this.button1.Location = new System.Drawing.Point(448, 99);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 33;
-            this.button1.Text = "button1";
+            this.button1.Text = "Buscar";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // textBox1
+            // txtclavemaestro
             // 
-            this.textBox1.Location = new System.Drawing.Point(140, 100);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(424, 22);
-            this.textBox1.TabIndex = 34;
+            this.txtclavemaestro.Location = new System.Drawing.Point(140, 100);
+            this.txtclavemaestro.Name = "txtclavemaestro";
+            this.txtclavemaestro.Size = new System.Drawing.Size(293, 22);
+            this.txtclavemaestro.TabIndex = 34;
+            // 
+            // txtMateria
+            // 
+            this.txtMateria.Location = new System.Drawing.Point(140, 130);
+            this.txtMateria.Name = "txtMateria";
+            this.txtMateria.Size = new System.Drawing.Size(293, 22);
+            this.txtMateria.TabIndex = 35;
+            // 
+            // txtmaestro
+            // 
+            this.txtmaestro.Location = new System.Drawing.Point(539, 100);
+            this.txtmaestro.Name = "txtmaestro";
+            this.txtmaestro.Size = new System.Drawing.Size(270, 22);
+            this.txtmaestro.TabIndex = 36;
             // 
             // FRMAsignacionMaestroMateria
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.ClientSize = new System.Drawing.Size(1000, 900);
-            this.Controls.Add(this.textBox1);
+            this.ClientSize = new System.Drawing.Size(1000, 853);
+            this.Controls.Add(this.txtmaestro);
+            this.Controls.Add(this.txtMateria);
+            this.Controls.Add(this.txtclavemaestro);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dgvAsignaciones);
             this.Controls.Add(this.labelListaAsignaciones);
@@ -438,7 +443,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.dtpFechaFin);
             this.Controls.Add(this.dtpFechaInicio);
-            this.Controls.Add(this.cmbMaterias);
             this.Controls.Add(this.textBoxObservaciones);
             this.Controls.Add(this.textBoxDescripcion);
             this.Controls.Add(this.textBoxSalon);
@@ -460,7 +464,6 @@ namespace MENU_GENERAL.ESCOLAR
             this.Name = "FRMAsignacionMaestroMateria";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Asignación de maestro y materia";
-            this.Load += new System.EventHandler(this.FRMAsignacionMaestroMateria_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.toolStrip1.ResumeLayout(false);
@@ -490,7 +493,6 @@ namespace MENU_GENERAL.ESCOLAR
         private System.Windows.Forms.TextBox textBoxSalon;
         private System.Windows.Forms.TextBox textBoxDescripcion;
         private System.Windows.Forms.TextBox textBoxObservaciones;
-        private System.Windows.Forms.ComboBox cmbMaterias;
         private System.Windows.Forms.DateTimePicker dtpFechaInicio;
         private System.Windows.Forms.DateTimePicker dtpFechaFin;
         private System.Windows.Forms.MenuStrip menuStrip1;
@@ -517,6 +519,8 @@ namespace MENU_GENERAL.ESCOLAR
         private System.Windows.Forms.DataGridViewTextBoxColumn fechaFinColumn;
         private System.Windows.Forms.ToolStripButton nuevoBtn;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtclavemaestro;
+        private System.Windows.Forms.TextBox txtMateria;
+        private System.Windows.Forms.TextBox txtmaestro;
     }
 }

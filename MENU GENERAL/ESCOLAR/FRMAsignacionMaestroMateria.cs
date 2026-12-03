@@ -12,11 +12,12 @@ namespace MENU_GENERAL.ESCOLAR
         public FRMAsignacionMaestroMateria()
         {
             InitializeComponent();
+        }
 
             // Cargar combos de maestros y materias
-            Global.Proteger(() =>
+         /*   Global.Proteger(() =>
                 new Conexion("select num_Empleado, nombre from tbl_Registro_Maestros order by nombre")
-                    .LlenarCombo(cmbMaestros, "num_Empleado", "nombre"));
+                    .LlenarCombo( "num_Empleado", "nombre"));
 
             Global.Proteger(() =>
                 new Conexion("select Id_Materia, nombre from tbl_Materias order by nombre")
@@ -29,6 +30,7 @@ namespace MENU_GENERAL.ESCOLAR
             eliminarToolStripMenuItem.Click += (s, ev) => Global.Proteger(eliminar);
             salirToolStripMenuItem.Click += (s, ev) => Close();
         }
+            
 
         private void dgvAsignaciones_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -95,7 +97,7 @@ namespace MENU_GENERAL.ESCOLAR
             }
 
             // Validaciones de campos obligatorios
-            if (Global.SeleccionVacia(cmbMaestros, "Maestro")) return;
+            /*if (Global.SeleccionVacia(cmbMaestros, "Maestro")) return;
             if (Global.SeleccionVacia(cmbMaterias, "Materia")) return;
             if (Global.CampoVacio(textBoxGrupo, "Grupo")) return;
             if (Global.CampoVacio(textBoxSalon, "Salón")) return;
@@ -316,6 +318,27 @@ namespace MENU_GENERAL.ESCOLAR
                     buscar(false);
                 }
             });
+        }*/
+            
+        private void button1_Click(object sender, EventArgs e)
+        {
+            CLASES.clMaestro G =new CLASES.clMaestro();
+            CLASES.Conexion con = new CLASES.Conexion();
+            if(con.Execute(G.ConsultaGeneral(), 0) == true)
+            {
+                if(con.FielValue != "")
+                {
+                    txtclavemaestro.Text = con.FielValue;
+                    CLASES.clMaestro B = new CLASES.clMaestro(int.Parse(txtclavemaestro.Text));
+                    DataSet ds = new DataSet();
+                    ds= con.CONSULTAR();
+                }
+
+
+                //consultarmaestro();
+            }
+
         }
+        
     }
 }

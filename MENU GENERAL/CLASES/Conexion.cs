@@ -13,6 +13,11 @@ namespace MENU_GENERAL.CLASES
         {
             get {  return mFieldValue; }
         }
+        private string mDisplayValue;
+        internal string DisplayValue
+        {
+            get { return mDisplayValue; }
+        }
         private string sentencia1;
 
         public Conexion() { }
@@ -35,10 +40,13 @@ namespace MENU_GENERAL.CLASES
             if (frmsearchForm.DialogResult == System.Windows.Forms.DialogResult.OK)
             {
                 mFieldValue = frmsearchForm.ReturnValue;
+                mDisplayValue = frmsearchForm.ReturnName;
                 return true;
             }
             else
             {
+                mFieldValue = null;
+                mDisplayValue = null;
                 return false;
             }
         }

@@ -163,6 +163,7 @@
             this.btnOK.TabIndex = 8;
             this.btnOK.Text = "     ✔️\r\nAceptar";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnClearSearch
             // 

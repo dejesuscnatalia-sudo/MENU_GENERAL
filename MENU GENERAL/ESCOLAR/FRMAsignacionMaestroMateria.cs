@@ -322,22 +322,13 @@ namespace MENU_GENERAL.ESCOLAR
             
         private void button1_Click(object sender, EventArgs e)
         {
-            CLASES.clMaestro G =new CLASES.clMaestro();
+            CLASES.clMaestro G = new CLASES.clMaestro();
             CLASES.Conexion con = new CLASES.Conexion();
-            if(con.Execute(G.ConsultaGeneral(), 0) == true)
+            if (con.Execute(G.ConsultaGeneral(), 0))
             {
-                if(con.FielValue != "")
-                {
-                    txtclavemaestro.Text = con.FielValue;
-                    CLASES.clMaestro B = new CLASES.clMaestro(int.Parse(txtclavemaestro.Text));
-                    DataSet ds = new DataSet();
-                    ds= con.CONSULTAR();
-                }
-
-
-                //consultarmaestro();
+                txtclavemaestro.Text = con.FielValue;
+                txtmaestro.Text = con.DisplayValue;
             }
-
         }
         
     }

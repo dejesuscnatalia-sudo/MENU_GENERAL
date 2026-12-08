@@ -35,5 +35,10 @@ namespace MENU_GENERAL.CLASES
         {
             return "delete from tbl_Materias where Id_Materia=" + id_materia;
         }
+        // Consulta para el SearchForm: columna 0 = clave, columna "nombre" = lo que se muestra
+        public string ConsultaGeneral()
+        {
+            return "select Id_Materia, nombre from tbl_Materias order by nombre";
+        }
     }
 }

@@ -330,6 +330,125 @@ namespace MENU_GENERAL.ESCOLAR
                 txtmaestro.Text = con.DisplayValue;
             }
         }
-        
+
+        private void savebtn_Click(object sender, EventArgs e)
+        {
+            Global.Proteger(GuardarAsignacion);
+        }
+
+        private void GuardarAsignacion()
+        {
+            // ---- Validaciones ----
+            int numEmpleado;
+            if (!Global.LeerEntero(txtclavemaestro, "Maestro (use el botón Buscar)", out numEmpleado)) return;
+
+            int idMateria;
+            if (!ObtenerIdMateria(out idMateria)) return;
+
+            if (Global.CampoVacio(textBoxGrupo, "Grupo")) return;
+            if (Global.CampoVacio(textBoxSalon, "Salón")) return;
+
+            DateTime? fechaFin = null;
+            if (dtpFechaFin.Checked)
+            {
+                if (dtpFechaFin.Value.Date < dtpFechaInicio.Value.Date)
+                {
+                    MessageBox.Show("La fecha de fin no puede ser anterior a la fecha de inicio.");
+                    return;
+                }
+                fechaFin = dtpFechaFin.Value.Date;
+            }
+
+            // ---- ¿Es nueva o ya existe? ----
+            int idAsig;
+            DataRow anterior = null;
+            if (int.TryParse(textBoxIdAsignacion.Text.Trim(), out idAsig) && idAsig > 0)
+            {
+                DataTable t = new Conexion(new clAsignacionMaestroMateria(idAsig).consultar())
+                    .CONSULTAR().Tables["Tabla"];
+                if (t.Rows.Count > 0) anterior = t.Rows[0];
+            }
+            bool existe = anterior != null;
+
+            // Evita registrar dos veces al mismo maestro con la misma materia y grupo
+            if (!existe)
+            {
+                string sqlDup = "select 1 from TBL_Asignacion_Maestro_Materia where activo = 1" +
+                                " and num_empleado = " + numEmpleado +
+                                " and id_materia = " + idMateria +
+                                " and grupo = '" + Global.Esc(textBoxGrupo.Text.Trim()) + "'";
+                if (new Conexion(sqlDup).CONSULTAR().Tables["Tabla"].Rows.Count > 0)
+                {
+                    MessageBox.Show("Ese maestro ya tiene asignada esa materia en ese grupo.");
+                    return;
+                }
+            }
+
+            // ---- Armar el objeto y guardar ----
+            DateTime ahora = DateTime.Now;
+            clAsignacionMaestroMateria o = new clAsignacionMaestroMateria(
+                existe ? idAsig : 0,
+                numEmpleado,
+                idMateria,
+                textBoxGrupo.Text.Trim(),
+                textBoxSalon.Text.Trim(),
+                ahora,                                            // fecha_movimiento
+                existe ? "ACTUALIZADO" : "CREADO",                // tipo_movimiento
+                textBoxDescripcion.Text.Trim(),
+                existe ? Convert.ToString(anterior["usuario_registro"]) : Environment.UserName,
+                dtpFechaInicio.Value.Date,
+                fechaFin,
+                true,                                             // activo
+                textBoxObservaciones.Text.Trim(),
+                existe ? Convert.ToDateTime(anterior["fecha_creacion"]) : ahora,
+                ahora);                                           // fecha_modificacion
+
+            if (existe)
+            {
+                new Conexion(o.modificar()).EJECUTAR();
+                MessageBox.Show("Asignación actualizada con éxito.");
+            }
+            else
+            {
+                int nuevoId = new Conexion(o.grabarYObtenerId()).EJECUTAR_ESCALAR_INT();
+                textBoxIdAsignacion.Text = nuevoId.ToString();
+                MessageBox.Show("Asignación guardada con ID " + nuevoId + ".");
+            }
+
+            CargarListaAsignaciones();
+        }
+
+        // Acepta la clave de la materia (número) o su nombre exacto
+        private bool ObtenerIdMateria(out int idMateria)
+        {
+            idMateria = 0;
+            string texto = txtMateria.Text.Trim();
+            if (texto == "")
+            {
+                MessageBox.Show("Capture la materia (clave o nombre).");
+                txtMateria.Focus();
+                return false;
+            }
+
+            string sql = int.TryParse(texto, out idMateria)
+                ? "select Id_Materia from tbl_Materias where Id_Materia = " + idMateria
+                : "select Id_Materia from tbl_Materias where nombre = '" + Global.Esc(texto) + "'";
+
+            DataTable t = new Conexion(sql).CONSULTAR().Tables["Tabla"];
+            if (t.Rows.Count == 0)
+            {
+                MessageBox.Show("No existe la materia: " + texto);
+                txtMateria.Focus();
+                return false;
+            }
+            idMateria = Convert.ToInt32(t.Rows[0]["Id_Materia"]);
+            return true;
+        }
+
+        private void CargarListaAsignaciones()
+        {
+            dgvAsignaciones.DataSource = new Conexion(new clAsignacionMaestroMateria().consultarActivas())
+                .CONSULTAR().Tables["Tabla"];
+        }
     }
 }

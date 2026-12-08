@@ -303,6 +303,7 @@ namespace MENU_GENERAL.ESCOLAR
             this.savebtn.Size = new System.Drawing.Size(29, 24);
             this.savebtn.Text = "Guardar";
             this.savebtn.ToolTipText = "Guardar";
+            this.savebtn.Click += new System.EventHandler(this.savebtn_Click);
             // 
             // registrarbtn
             // 

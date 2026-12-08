@@ -13,7 +13,7 @@ namespace MENU_GENERAL.CLASES
         static public string Password = "hola1234";
         static public string seguridad = "Persist Security Info=True";
         static public string miconexion = "Data Source=" + server + ";Initial Catalog=" + bd + ";" +
-            seguridad + ";User ID=" + User + ";Password=" + Password + ";Encrypt=False";
+            seguridad + ";User ID=" + User + ";Password=" + Password + ";Encrypt=False;TrustServerCertificate=True";
 
         // Evita que un apóstrofe (O'Brien) rompa el INSERT/UPDATE
         static public string Esc(string s)

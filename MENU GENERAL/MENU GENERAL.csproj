@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="CLASES\Alumno.cs" />
     <Compile Include="CLASES\clAreaC.cs" />
+    <Compile Include="CLASES\clAsignacionMaestroMateria.cs" />
     <Compile Include="CLASES\clCarreras.cs" />
     <Compile Include="CLASES\clCatalogo.cs">
       <SubType>Form</SubType>
@@ -64,6 +65,12 @@
     <Compile Include="CLASES\clUnidAcad.cs" />
     <Compile Include="CLASES\Conexion.cs" />
     <Compile Include="CLASES\Global.cs" />
+    <Compile Include="ESCOLAR\FRMAsignacionMaestroMateria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ESCOLAR\FRMAsignacionMaestroMateria.Designer.cs">
+      <DependentUpon>FRMAsignacionMaestroMateria.cs</DependentUpon>
+    </Compile>
     <Compile Include="ESCOLAR\FRMMaterias.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -111,6 +118,12 @@
     </Compile>
     <Compile Include="ESCOLAR\FRM_UNIDADES_ACADEMICAS.Designer.cs">
       <DependentUpon>FRM_UNIDADES_ACADEMICAS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ESCOLAR\SearchForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ESCOLAR\SearchForm.Designer.cs">
+      <DependentUpon>SearchForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -166,6 +179,9 @@
     <Compile Include="RESPALDO\FRMRespaldo.Designer.cs">
       <DependentUpon>FRMRespaldo.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ESCOLAR\FRMAsignacionMaestroMateria.resx">
+      <DependentUpon>FRMAsignacionMaestroMateria.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ESCOLAR\FRMMaterias.resx">
       <DependentUpon>FRMMaterias.cs</DependentUpon>
     </EmbeddedResource>
@@ -183,6 +199,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ESCOLAR\FRM_UNIDADES_ACADEMICAS.resx">
       <DependentUpon>FRM_UNIDADES_ACADEMICAS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ESCOLAR\SearchForm.resx">
+      <DependentUpon>SearchForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -217,6 +236,7 @@
     <EmbeddedResource Include="RESPALDO\FRMRespaldo.resx">
       <DependentUpon>FRMRespaldo.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="DOCUMENTACION_ASIGNACION_MAESTRO_MATERIA.md" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -226,12 +246,16 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="RESUMEN_CAMBIOS_AUDITORIA.md" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="FIGURAS\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SQL\Script_Asignacion_Maestro_Materia.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
